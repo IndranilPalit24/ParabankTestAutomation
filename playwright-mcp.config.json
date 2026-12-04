@@ -1,0 +1,10 @@
+{
+    "browser": {
+        "browserName": "chromium",
+        "isolated": true,
+        "launchOptions": { "channel": "chrome", "headless": false }
+    },
+    "network": { "allowedOrigins": ["https://parabank.parasoft.com"] },
+    "saveTrace": true,
+    "outputDir": "./mcp-output"
+}
