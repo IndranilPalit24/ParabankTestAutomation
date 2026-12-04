@@ -4,3 +4,15 @@ config.properties
 
 ###.Idea Files###
 .idea
+
+
+###Settings file####
+settings.local.json
+
+
+
+###mcp output####
+mcp-output/
+
+###Playwright traces####
+traces/

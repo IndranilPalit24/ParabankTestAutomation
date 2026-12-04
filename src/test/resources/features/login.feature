@@ -1,19 +1,16 @@
 Feature: Login Feature of the Para Bank Application
 
-  Background: When Playwright enters the QA Environment
+  Background:
+    Given User opens the Para Bank application
 
+  @positive
   Scenario: Successful Login with Valid Credentials
-    Given User is on the Para Bank Login Page
     When User enters valid username and password
-    Then User Clicks on Login Button
+    And User Clicks on Login Button
     Then User should be Redirected to the Main Page of the Para Bank Application
 
-
-  Scenario: Unsuccesful Login with Invalid Credentials
-    Given User is on the Para Bank Login Page
+  @negative
+  Scenario: Unsuccessful Login with Invalid Credentials
     When User enters invalid username and password
-    Then User Clicks on Login Button
+    And User Clicks on Login Button
     Then User should see an error message indicating invalid login credentials
-
-
-  
