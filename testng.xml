@@ -6,4 +6,9 @@
             <class name="Runners.LoginPageRunner.LoginPageRunner"/>
         </classes>
     </test>
+    <test name="Transfer Funds">
+        <classes>
+            <class name="Runners.TransferFundsPageRunner.TransferFundsPageRunner"/>
+        </classes>
+    </test>
 </suite>
