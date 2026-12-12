@@ -8,62 +8,23 @@
 <body>
 <table>
 <tr><th>Test</th><th># Passed</th><th># Skipped</th><th># Retried</th><th># Failed</th><th>Time (ms)</th><th>Included Groups</th><th>Excluded Groups</th></tr>
-<tr><th colspan="8">ParaBank Suite</th></tr>
-<tr><td><a href="#t0">Login</a></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num attn">2</td><td class="num">8,584</td><td></td><td></td></tr>
+<tr><th colspan="8">Surefire suite</th></tr>
+<tr><td><a href="#t0">Surefire test</a></td><td class="num">13</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">837</td><td></td><td></td></tr>
 </table>
-<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">ParaBank Suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Login &#8212; failed</th></tr><tr class="failedeven"><td rowspan="2">Runners.LoginPageRunner.LoginPageRunner</td><td><a href="#m0">runScenario</a></td><td rowspan="2">1795892582680</td><td rowspan="2">1297</td></tr><tr class="failedeven"><td><a href="#m1">runScenario</a></td></tr></tbody>
+<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Surefire suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Surefire test &#8212; passed</th></tr><tr class="passedeven"><td rowspan="1">Runners.AccountActivityPageRunner.AccountActivityPageRunner</td><td><a href="#m0">runScenario</a></td><td rowspan="1">1797098465155</td><td rowspan="1">183</td></tr><tr class="passedodd"><td rowspan="1">Runners.AccountsOverviewPageRunner.AccountsOverviewPageRunner</td><td><a href="#m1">runScenario</a></td><td rowspan="1">1797098465378</td><td rowspan="1">5</td></tr><tr class="passedeven"><td rowspan="1">Runners.BillPayPageRunner.BillPayPageRunner</td><td><a href="#m2">runScenario</a></td><td rowspan="1">1797098465401</td><td rowspan="1">10</td></tr><tr class="passedodd"><td rowspan="3">Runners.FindTransactionsPageRunner.FindTransactionsPageRunner</td><td><a href="#m3">runScenario</a></td><td rowspan="3">1797098465434</td><td rowspan="3">14</td></tr><tr class="passedodd"><td><a href="#m4">runScenario</a></td></tr><tr class="passedodd"><td><a href="#m5">runScenario</a></td></tr><tr class="passedeven"><td rowspan="1">Runners.OpenAccountPageRunner.OpenAccountPageRunner</td><td><a href="#m6">runScenario</a></td><td rowspan="1">1797098465466</td><td rowspan="1">5</td></tr><tr class="passedodd"><td rowspan="3">Runners.RequestLoanPageRunner.RequestLoanPageRunner</td><td><a href="#m7">runScenario</a></td><td rowspan="3">1797098465493</td><td rowspan="3">2</td></tr><tr class="passedodd"><td><a href="#m8">runScenario</a></td></tr><tr class="passedodd"><td><a href="#m9">runScenario</a></td></tr><tr class="passedeven"><td rowspan="3">Runners.TransferFundsPageRunner.TransferFundsPageRunner</td><td><a href="#m10">runScenario</a></td><td rowspan="3">1797098465517</td><td rowspan="3">2</td></tr><tr class="passedeven"><td><a href="#m11">runScenario</a></td></tr><tr class="passedeven"><td><a href="#m12">runScenario</a></td></tr></tbody>
 </table>
-<h2>Login</h2><h3 id="m0">Runners.LoginPageRunner.LoginPageRunner#runScenario</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>&quot;Unsuccesful Login with Invalid Credentials&quot;</td><td>&quot;Login Feature of the Para Bank Application&quot;</td></tr><tr><th colspan="2">Exception</th></tr><tr><td colspan="2"><div class="stacktrace">io.cucumber.testng.UndefinedStepException: The step &apos;User is on the Para Bank Login Page&apos; and 3 other step(s) are undefined.
-You can implement these steps using the snippet(s) below:
-
-@Given(&quot;User is on the Para Bank Login Page&quot;)
-public void user_is_on_the_para_bank_login_page() {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
-}
-@When(&quot;User enters invalid username and password&quot;)
-public void user_enters_invalid_username_and_password() {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
-}
-@Then(&quot;User Clicks on Login Button&quot;)
-public void user_clicks_on_login_button() {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
-}
-@Then(&quot;User should see an error message indicating invalid login credentials&quot;)
-public void user_should_see_an_error_message_indicating_invalid_login_credentials() {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
-}
-
-	at ✽.User is on the Para Bank Login Page(file:///D:/Playwrightlearn/ParaBankTestAutomation/./src/test/resources/features/login.feature:11)
-</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m1">Runners.LoginPageRunner.LoginPageRunner#runScenario</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>&quot;Successful Login with Valid Credentials&quot;</td><td>&quot;Login Feature of the Para Bank Application&quot;</td></tr><tr><th colspan="2">Exception</th></tr><tr><td colspan="2"><div class="stacktrace">io.cucumber.testng.UndefinedStepException: The step &apos;User is on the Para Bank Login Page&apos; and 3 other step(s) are undefined.
-You can implement these steps using the snippet(s) below:
-
-@Given(&quot;User is on the Para Bank Login Page&quot;)
-public void user_is_on_the_para_bank_login_page() {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
-}
-@When(&quot;User enters valid username and password&quot;)
-public void user_enters_valid_username_and_password() {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
-}
-@Then(&quot;User Clicks on Login Button&quot;)
-public void user_clicks_on_login_button() {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
-}
-@Then(&quot;User should be Redirected to the Main Page of the Para Bank Application&quot;)
-public void user_should_be_redirected_to_the_main_page_of_the_para_bank_application() {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
-}
-
-	at ✽.User is on the Para Bank Login Page(file:///D:/Playwrightlearn/ParaBankTestAutomation/./src/test/resources/features/login.feature:4)
-</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h2>Surefire test</h2><h3 id="m0">Runners.AccountActivityPageRunner.AccountActivityPageRunner#runScenario</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>&quot;Open account details from the new account link&quot;</td><td>&quot;Account Activity&quot;</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m1">Runners.AccountsOverviewPageRunner.AccountsOverviewPageRunner#runScenario</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>&quot;View all accounts and balances&quot;</td><td>&quot;Accounts Overview&quot;</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m2">Runners.BillPayPageRunner.BillPayPageRunner#runScenario</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>&quot;Pay a bill to a valid payee&quot;</td><td>&quot;Bill Pay&quot;</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m3">Runners.FindTransactionsPageRunner.FindTransactionsPageRunner#runScenario</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>&quot;Find a transfer by amount&quot;</td><td>&quot;Find Transactions&quot;</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m4">Runners.FindTransactionsPageRunner.FindTransactionsPageRunner#runScenario</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>&quot;Find by an empty transaction ID&quot;</td><td>&quot;Find Transactions&quot;</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m5">Runners.FindTransactionsPageRunner.FindTransactionsPageRunner#runScenario</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>&quot;Find by a date in the wrong format&quot;</td><td>&quot;Find Transactions&quot;</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m6">Runners.OpenAccountPageRunner.OpenAccountPageRunner#runScenario</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>&quot;Open a new SAVINGS account&quot;</td><td>&quot;Open New Account&quot;</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m7">Runners.RequestLoanPageRunner.RequestLoanPageRunner#runScenario</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>&quot;Loan request is denied when funds are too low&quot;</td><td>&quot;Request a Loan&quot;</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m8">Runners.RequestLoanPageRunner.RequestLoanPageRunner#runScenario</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>&quot;Loan request with empty fields&quot;</td><td>&quot;Request a Loan&quot;</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m9">Runners.RequestLoanPageRunner.RequestLoanPageRunner#runScenario</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>&quot;Loan request is approved&quot;</td><td>&quot;Request a Loan&quot;</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m10">Runners.TransferFundsPageRunner.TransferFundsPageRunner#runScenario</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>&quot;Transfer an amount between own accounts&quot;</td><td>&quot;Transfer Funds&quot;</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m11">Runners.TransferFundsPageRunner.TransferFundsPageRunner#runScenario</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>&quot;Transfer an amount within the available balance&quot;</td><td>&quot;Transfer Funds&quot;</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m12">Runners.TransferFundsPageRunner.TransferFundsPageRunner#runScenario</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>&quot;Transfer more than the available balance&quot;</td><td>&quot;Transfer Funds&quot;</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
 </body>
 </html>

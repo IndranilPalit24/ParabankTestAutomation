@@ -1,4 +1,9 @@
 FakeTestDataGenerator\FakerJS.class
-StepDefn\LoginPageStepDefn\LoginPageStepDefn.class
+Runners\TransferFundsPageRunner\TransferFundsPageRunner.class
 Pages\LoginPage\LoginPage.class
+StepDefn\RequestLoanPageStepDefn\RequestLoanPageStepDefn.class
 Runners\LoginPageRunner\LoginPageRunner.class
+Pages\AccountsOverviewPage\AccountsOverviewPage.class
+StepDefn\LoginPageStepDefn\LoginPageStepDefn.class
+Pages\TransferFundsPage\TransferFundsPage.class
+StepDefn\TransferFundsPageStepDefn\TransferFundsPageStepDefn.class

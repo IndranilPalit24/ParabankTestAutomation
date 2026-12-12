@@ -1,37 +1,79 @@
 package StepDefn.TransferFundsPageStepDefn;
 
 import Pages.AccountsOverviewPage.AccountsOverviewPage;
+import Pages.FindTransactionsPage.FindTransactionsPage;
 import Pages.TransferFundsPage.TransferFundsPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public class TransferFundsPageStepDefn {
-    private static final int SOURCE_ACCOUNT = 28218;
-    private static final int DESTINATION_ACCOUNT = 28107;
+    private static final String TRANSFER_COMPLETE_HEADING = "Transfer Complete!";
+    private static final BigDecimal BETWEEN_ACCOUNTS_TRANSFER_AMOUNT = new BigDecimal("10.00");
 
     private final AccountsOverviewPage accountsOverviewPage = new AccountsOverviewPage();
+    private final FindTransactionsPage findTransactionsPage = new FindTransactionsPage();
     private final TransferFundsPage transferFundsPage = new TransferFundsPage();
     private BigDecimal rememberedAvailableAmount;
+    private int sourceAccountNumber;
+    private int destinationAccountNumber;
+    private int firstAccountNumber;
+    private int secondAccountNumber;
+    private BigDecimal firstAccountBalance;
+    private BigDecimal secondAccountBalance;
+    private String capturedTransferHeading;
+    private String capturedTransferConfirmation;
 
     //==================== SHARED STEPS (used by positive and negative) ====================
 
-    @When("User opens Accounts Overview from left menu")
-    public void userOpensAccountsOverviewFromLeftMenu(){
-        accountsOverviewPage.clickAccountsOverviewLink();
-        accountsOverviewPage.waitForAccountsOverviewPage();
-    }
-
     @When("User remembers Available Amount for the source account")
     public void userRemembersAvailableAmountForTheSourceAccount(){
-        rememberedAvailableAmount = parseAmount(accountsOverviewPage.getSourceAvailableAmount());
+        List<List<String>> accountRows = accountsOverviewPage.getAccountTableRows();
+        BigDecimal highestAvailableAmount = null;
+        for(List<String> row : accountRows){
+            if(row.size()<3){
+                continue;
+            }
+            int accountNumber;
+            try{
+                accountNumber = Integer.parseInt(row.get(0));
+            }catch(NumberFormatException e){
+                continue;
+            }
+            BigDecimal availableAmount = parseAmount(row.get(2));
+            if(highestAvailableAmount==null||availableAmount.compareTo(highestAvailableAmount)>0){
+                sourceAccountNumber = accountNumber;
+                highestAvailableAmount = availableAmount;
+            }
+        }
+        if(highestAvailableAmount==null){
+            throw new IllegalStateException("No account with an available amount was found");
+        }
+        rememberedAvailableAmount = highestAvailableAmount;
+        for(List<String> row : accountRows){
+            if(row.size()<3){
+                continue;
+            }
+            int accountNumber;
+            try{
+                accountNumber = Integer.parseInt(row.get(0));
+            }catch(NumberFormatException e){
+                continue;
+            }
+            if(accountNumber!=sourceAccountNumber){
+                destinationAccountNumber = accountNumber;
+                return;
+            }
+        }
+        throw new IllegalStateException("At least two accounts are required to transfer funds");
     }
 
     @When("User opens the source account")
     public void userOpensTheSourceAccount(){
-        accountsOverviewPage.clickSourceAccount();
+        accountsOverviewPage.clickAccount(sourceAccountNumber);
         accountsOverviewPage.waitForAccountActivityPage();
     }
 
@@ -43,12 +85,12 @@ public class TransferFundsPageStepDefn {
 
     @When("User selects the source account as From Account")
     public void userSelectsTheSourceAccountAsFromAccount(){
-        transferFundsPage.selectFromAccount(SOURCE_ACCOUNT);
+        transferFundsPage.selectFromAccount(sourceAccountNumber);
     }
 
     @When("User selects the destination account as To Account")
     public void userSelectsTheDestinationAccountAsToAccount(){
-        transferFundsPage.selectToAccount(DESTINATION_ACCOUNT);
+        transferFundsPage.selectToAccount(destinationAccountNumber);
     }
 
     @When("User clicks Transfer")
@@ -67,11 +109,84 @@ public class TransferFundsPageStepDefn {
         transferFundsPage.enterAmount(BigDecimal.valueOf(amount));
     }
 
+    //==================== POSITIVE SCENARIO: transfer between own accounts ====================
+
+    @When("User remembers the first two account numbers and Balance* amounts")
+    public void userRemembersTheFirstTwoAccountNumbersAndBalanceAmounts(){
+        List<List<String>> accountRows = accountsOverviewPage.getAccountTableRows();
+        firstAccountNumber = Integer.parseInt(accountRows.get(0).get(0));
+        firstAccountBalance = parseAmount(accountRows.get(0).get(1));
+        secondAccountNumber = Integer.parseInt(accountRows.get(1).get(0));
+        secondAccountBalance = parseAmount(accountRows.get(1).get(1));
+    }
+
+    @When("User selects the remembered first account in Find Transactions")
+    public void userSelectsTheRememberedFirstAccountInFindTransactions(){
+        findTransactionsPage.selectAccount(String.valueOf(firstAccountNumber));
+    }
+
+    @When("User selects the remembered first account as From Account")
+    public void userSelectsTheRememberedFirstAccountAsFromAccount(){
+        transferFundsPage.selectFromAccount(firstAccountNumber);
+    }
+
+    @When("User selects the remembered second account as To Account")
+    public void userSelectsTheRememberedSecondAccountAsToAccount(){
+        transferFundsPage.selectToAccount(secondAccountNumber);
+    }
+
+    @When("User captures the transfer completion heading and confirmation")
+    public void userCapturesTheTransferCompletionHeadingAndConfirmation(){
+        transferFundsPage.waitForTransferComplete();
+        capturedTransferHeading = transferFundsPage.getTransferCompleteHeading();
+        capturedTransferConfirmation = transferFundsPage.getTransferConfirmationMessage();
+    }
+
+    @Then("User should see the transfer completion heading")
+    public void userShouldSeeTheTransferCompletionHeading(){
+        Assert.assertEquals(capturedTransferHeading, TRANSFER_COMPLETE_HEADING,
+            "Transfer completion heading did not match");
+    }
+
+    @Then("User should see the exact transfer confirmation for the remembered accounts")
+    public void userShouldSeeTheExactTransferConfirmationForTheRememberedAccounts(){
+        String expectedMessage = "$"+BETWEEN_ACCOUNTS_TRANSFER_AMOUNT.toPlainString()
+            +" has been transferred from account #"+firstAccountNumber
+            +" to account #"+secondAccountNumber+".";
+        Assert.assertEquals(capturedTransferConfirmation, expectedMessage,
+            "Transfer confirmation did not match the remembered accounts");
+    }
+
+    @Then("User should see the first account Balance* decreased by 10.00")
+    public void userShouldSeeTheFirstAccountBalanceDecreasedByTen(){
+        BigDecimal expectedBalance = firstAccountBalance.subtract(BETWEEN_ACCOUNTS_TRANSFER_AMOUNT);
+        BigDecimal actualBalance = getAccountBalance(firstAccountNumber);
+        Assert.assertEquals(actualBalance.compareTo(expectedBalance), 0,
+            "First account Balance* did not decrease by 10.00");
+    }
+
+    @Then("User should see the second account Balance* increased by 10.00")
+    public void userShouldSeeTheSecondAccountBalanceIncreasedByTen(){
+        BigDecimal expectedBalance = secondAccountBalance.add(BETWEEN_ACCOUNTS_TRANSFER_AMOUNT);
+        BigDecimal actualBalance = getAccountBalance(secondAccountNumber);
+        Assert.assertEquals(actualBalance.compareTo(expectedBalance), 0,
+            "Second account Balance* did not increase by 10.00");
+    }
+
+    private BigDecimal getAccountBalance(int accountNumber){
+        for(List<String> row : accountsOverviewPage.getAccountTableRows()){
+            if(row.get(0).equals(String.valueOf(accountNumber))){
+                return parseAmount(row.get(1));
+            }
+        }
+        throw new IllegalStateException("Account "+accountNumber+" was not found in Accounts Overview");
+    }
+
     @Then("User should see transfer confirmation for amount {int} from the source account to the destination account")
     public void userShouldSeeTransferConfirmationForAmountFromTheSourceAccountToTheDestinationAccount(int amount){
         transferFundsPage.waitForTransferComplete();
         String expectedMessage = "$"+BigDecimal.valueOf(amount).setScale(2).toPlainString()
-            +" has been transferred from account #"+SOURCE_ACCOUNT+" to account #"+DESTINATION_ACCOUNT+".";
+            +" has been transferred from account #"+sourceAccountNumber+" to account #"+destinationAccountNumber+".";
         Assert.assertEquals(transferFundsPage.getTransferConfirmationMessage(), expectedMessage,
             "Transfer confirmation did not match");
     }
@@ -84,7 +199,7 @@ public class TransferFundsPageStepDefn {
     @Then("User should see Available Amount for the source account decreased by {int}")
     public void userShouldSeeAvailableAmountForTheSourceAccountDecreasedBy(int amount){
         BigDecimal expectedAvailableAmount = rememberedAvailableAmount.subtract(BigDecimal.valueOf(amount));
-        BigDecimal actualAvailableAmount = parseAmount(accountsOverviewPage.getSourceAvailableAmount());
+        BigDecimal actualAvailableAmount = parseAmount(accountsOverviewPage.getAccountAvailableAmount(sourceAccountNumber));
         Assert.assertEquals(actualAvailableAmount.compareTo(expectedAvailableAmount), 0,
             "Available Amount did not decrease by the transferred amount");
     }

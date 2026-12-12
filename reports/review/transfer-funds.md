@@ -1,10 +1,12 @@
-# Transfer Funds Review
-
-**Verdict: FAIL**
-
-| Rule | File:line | Finding | Recommended fix |
+| Rule | File:line | PASS/FAIL | Fix |
 |---|---|---|---|
-| Scenario structure | `src/test/resources/features/transfer-funds.feature:18` | An action appears after an earlier `Then` at line 17, followed by another assertion. | Complete actions before the `Then` checks, or split into clearly ordered Gherkin steps. |
-| Negative test banner | `src/test/java/StepDefn/TransferFundsPageStepDefn/TransferFundsPageStepDefn.java:79` | The negative over-balance step is under the positive scenario banner at line 63. | Move the negative enter-amount method under the negative banner at line 92. |
-| Negative outcome wait | `src/test/java/StepDefn/TransferFundsPageStepDefn/TransferFundsPageStepDefn.java:95-101` | Transfer completion is checked immediately after submit, before an explicit result/settled-state wait. | Wait for the transfer result or another defined settled state before evaluating the outcome. |
-| Observed negative behavior mismatch | `requirements/transfer-funds.md:29-30`; `src/test/resources/features/transfer-funds.feature:21-27` | The requirement and app map record that ParaBank accepted the over-available transfer, but the feature asserts rejection. | Align the assertion with the observed behavior, or explicitly retain rejection as an intentional regression check. |
+| Code style | `src/test/java/StepDefn/TransferFundsPageStepDefn/TransferFundsPageStepDefn.java`; `src/test/java/Pages/TransferFundsPage/TransferFundsPage.java`; `src/test/java/Pages/AccountsOverviewPage/AccountsOverviewPage.java` | PASS | None |
+| Feature | `src/test/resources/features/transfer-funds.feature:17-18` | FAIL | Move the Accounts Overview action before the transfer-confirmation `Then`, then keep all checks after the actions. |
+| Steps | `src/test/java/StepDefn/TransferFundsPageStepDefn/TransferFundsPageStepDefn.java:79-92` | FAIL | Move the over-available enter-amount method under the negative scenario banner. |
+| Page | `src/test/java/Pages/TransferFundsPage/TransferFundsPage.java:12-17`; `src/test/java/Pages/AccountsOverviewPage/AccountsOverviewPage.java:13` | FAIL | Add the required one-line reason comments for locators below options 1-3. |
+| Waits | `src/test/java/StepDefn/TransferFundsPageStepDefn/TransferFundsPageStepDefn.java:95-101` | FAIL | Wait for a settled transfer/result state before checking whether the negative transfer completed. |
+| Interactions | `src/test/java/Pages/TransferFundsPage/TransferFundsPage.java:23-29` | PASS | None |
+| Forbidden classes | Transfer-funds step/page/runner files | PASS | None |
+| Runner | `src/test/java/Runners/TransferFundsPageRunner/TransferFundsPageRunner.java:6-10`; `testng.xml:8-13` | PASS | None |
+| Requirement alignment | `src/test/resources/features/transfer-funds.feature:21-31`; `requirements/transfer-funds.md`; `docs/app-map/transfer-funds.md` | FAIL | Align the negative scenario with the documented observed behavior: ParaBank accepts the over-available transfer. |
+VERDICT: FAIL

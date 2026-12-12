@@ -19,7 +19,7 @@ public class PlaywrightManager {
             }
         }
 
-        switch(browser.toLowerCase()) {
+        switch(browser.toLowerCase()){
             case "chrome", "msedge":
                 Browser.set(playwright.get()
                         .chromium()

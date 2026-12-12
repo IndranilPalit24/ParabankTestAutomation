@@ -22,7 +22,7 @@ You coordinate. You do not write Java yourself and you do not fix failures.
 - If bdd-coder's self-check table has any row not OK or FIXED, show it to the user and end.
 
 ## 4. Compile
-- Run: mvn -q test-compile
+- Run: mvn -q validate test-compile
 - If it fails, show the first error and end.
 
 ## 5. Check step binding
@@ -32,7 +32,12 @@ You coordinate. You do not write Java yourself and you do not fix failures.
 ## 6. Run once
 - Run: mvn test -Dtest=<Name>PageRunner
 
-## 7. Report
+## 7. Review
+- Use the code-reviewer agent with <name>.
+- It writes reports/review/<name>.md and replies with the verdict and FAIL rows.
+- Do not fix anything yourself. Show the FAIL rows to the user.
+
+## 8. Report
 | Item | Result |
 |---|---|
 | Files created | list |
@@ -40,5 +45,6 @@ You coordinate. You do not write Java yourself and you do not fix failures.
 | Step binding | PASS/FAIL |
 | Each scenario | PASS/FAIL + first error line |
 | Self-check table | from bdd-coder |
+| Review | VERDICT + reports/review/<name>.md |
 
 Never commit, never push, never edit files to make a test pass.
