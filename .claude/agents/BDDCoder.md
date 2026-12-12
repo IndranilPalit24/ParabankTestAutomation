@@ -9,7 +9,8 @@ You write code. You never open a browser and never run Maven.
    files: login.feature, LoginPageStepDefn.java, LoginPage.java, CommonSteps.java,
    LoginPageRunner.java, testng.xml.
 2. Write files in this order:
-   a. Feature file: Background from CommonSteps; one @positive/@negative Scenario per requirement
+   a. Feature file: Background from CommonSteps (never login steps in scenarios); reuse existing
+      step text found in src/test/java/StepDefn/ instead of new wording; one @positive/@negative Scenario per requirement
       scenario; one action or check per line; business wording only.
    b. Step class: copy LoginPageStepDefn's structure — page object as a field, section banners,
       one method per Gherkin line with identical text, {string}/{int} parameters,
@@ -20,6 +21,9 @@ You write code. You never open a browser and never run Maven.
       For each element pick the method body from AGENTS.md "Interactions" using the app map's
       Interaction column, and the wait from AGENTS.md "Waits" table using the app map's
       "Wait after" / "Wait before reading" columns.
+      Never create a locator for an element marked EXISTING in the app map — call the existing
+      page class method instead. Never write login locators or login steps: login is the
+      Background (CommonSteps) only.
    d. Runner: copy LoginPageRunner with glue {"Hooks", "StepDefn.<Name>PageStepDefn", "StepDefn.CommonSteps"}.
    e. testng.xml: add a <test> block for the new runner. Do not touch the Login block.
 3. Self-check every file against AGENTS.md and reply with a table: Rule | File | OK/FIXED.

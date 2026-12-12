@@ -38,6 +38,11 @@ public class TransferFundsPage {
         transferCompleteHeading.waitFor();
     }
 
+    public String getTransferCompleteHeading(){
+        transferCompleteHeading.waitFor();
+        return transferCompleteHeading.textContent().trim();
+    }
+
     public String getTransferConfirmationMessage(){
         transferConfirmationMessage.waitFor();
         return transferConfirmationMessage.textContent().trim();

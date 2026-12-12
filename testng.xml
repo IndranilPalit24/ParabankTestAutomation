@@ -6,9 +6,39 @@
             <class name="Runners.LoginPageRunner.LoginPageRunner"/>
         </classes>
     </test>
+    <test name="Accounts Overview">
+        <classes>
+            <class name="Runners.AccountsOverviewPageRunner.AccountsOverviewPageRunner"/>
+        </classes>
+    </test>
     <test name="Transfer Funds">
         <classes>
             <class name="Runners.TransferFundsPageRunner.TransferFundsPageRunner"/>
+        </classes>
+    </test>
+    <test name="Open New Account">
+        <classes>
+            <class name="Runners.OpenAccountPageRunner.OpenAccountPageRunner"/>
+        </classes>
+    </test>
+    <test name="Account Activity">
+        <classes>
+            <class name="Runners.AccountActivityPageRunner.AccountActivityPageRunner"/>
+        </classes>
+    </test>
+    <test name="Bill Pay">
+        <classes>
+            <class name="Runners.BillPayPageRunner.BillPayPageRunner"/>
+        </classes>
+    </test>
+    <test name="Request Loan">
+        <classes>
+            <class name="Runners.RequestLoanPageRunner.RequestLoanPageRunner"/>
+        </classes>
+    </test>
+    <test name="Find Transactions">
+        <classes>
+            <class name="Runners.FindTransactionsPageRunner.FindTransactionsPageRunner"/>
         </classes>
     </test>
 </suite>

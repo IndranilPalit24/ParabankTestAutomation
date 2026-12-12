@@ -44,4 +44,6 @@ public class ConfigurationManager {
         String value = getProperty("timeout");
         return value==null ? 30000 : Double.parseDouble(value.trim());
     }
+
+    public static String getAPIURL(){return getProperty("APIURL");}
 }

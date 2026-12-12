@@ -123,6 +123,27 @@ FORBIDDEN: Thread.sleep, page.waitForTimeout, slowMo, any fixed-time delay.
 - New tab / popup:       Page newTab = page.waitForPopup(() -> openInNewTabLink.click());
 - JavaScript: page.evaluate(...) ONLY if no Playwright API can do it; add //comment saying why.
 
+## Login and reuse
+- The user never writes login steps. Every feature except login gets the Background:
+    Given User opens the Para Bank application
+    And User is logged in to Para Bank
+  Both steps already exist in CommonSteps; credentials come from config.properties.
+- Login is ALWAYS done through LoginPage + CommonSteps. No other page class may contain
+  username/password/login-button locators, even if the login form is visible on that page
+  (e.g. the left panel on the home page).
+- Never write credentials into requirements/, docs/app-map/ or any Java file.
+- Before adding any locator, search src/test/java/Pages/ for an existing locator to the same
+  element. If found, call that page class's method instead of creating a new locator.
+- Before adding any step, search src/test/java/StepDefn/ for the same or equivalent step text.
+  If found, use that exact text in the feature file and do not write a new method.
+- Elements that appear on many pages (left login panel, left menu, header links) belong to ONE
+  page class only. If none exists yet, report it instead of creating it inside a feature's page.
+
+## Two ways to start
+- /bddpipeline + numbered steps  → user gives the steps (no login lines needed).
+- /bdddiscover <page or feature> → app-explorer proposes scenarios, user approves, then the same
+  pipeline generates the code.
+
 ## Locator preference (in this order — use the first that gives exactly ONE match)
 1. page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Register"))
 2. page.getByLabel("First Name")
@@ -145,3 +166,9 @@ Thread.sleep, page.waitForTimeout, slowMo, static mutable fields, constructors i
   or existing Login files unless the user asks.
 - Never change runner glue of existing runners.
 - Never git commit or push.
+
+## Known mistakes (never repeat)
+- 2026-12-04: Login "enter" steps also clicked Login → double submit. One Gherkin line = one action.
+- <date>: <what went wrong> → <rule>
+- 2026-12-05: transfer-funds had an action after a Then → actions first, checks last.
+- 2026-12-05: negative step placed under POSITIVE banner → steps go under their scenario's banner.
