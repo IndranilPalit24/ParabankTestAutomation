@@ -1,5 +1,0 @@
-# Created at 2026-12-12T23:08:22.459
-Boot Manifest-JAR contains absolute paths in classpath 'D:\Playwrightlearn\ParaBankTestAutomation\target\test-classes'
-Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
-'other' has different root
-

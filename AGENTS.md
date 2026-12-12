@@ -47,6 +47,9 @@ spacing and naming. The reference files win over anything else in this document.
 - Background: Given User opens the Para Bank application
   (plus "And User is logged in to Para Bank" for every feature except login).
 - Every Scenario tagged @positive or @negative.
+- Every scenario has a test case ID tag (@TC<number>, matching the test case sheet) and exactly one batch tag (@testng<N>).
+- No @testng<N> tag may appear on more than 4 scenarios across all feature files.
+- New scenarios go to the lowest batch with fewer than 4; if all are full, create Batch<N>Runner and testng<N>.xml for the next N.
 - Given = starting state, When = first action, And = further actions, Then = expected result.
 - One Gherkin line = ONE user action or ONE check. Business wording only, no locators.
 

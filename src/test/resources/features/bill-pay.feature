@@ -4,7 +4,7 @@ Feature: Bill Pay
     Given User opens the Para Bank application
     And User is logged in to Para Bank
 
-  @smoke @positive
+  @smoke @positive @TC05 @testng4
   Scenario: Pay a bill to a valid payee
     When User opens Accounts Overview from left menu
     And User remembers an Accounts Overview account with at least $5.00 available
