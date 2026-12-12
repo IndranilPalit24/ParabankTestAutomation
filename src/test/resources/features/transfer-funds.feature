@@ -18,7 +18,7 @@ Feature: Transfer Funds
     And User opens Accounts Overview from left menu
     Then User should see Available Amount for the source account decreased by 30
 
-  @negative @smoke @login
+  @negative @smoke @login @TC24 @testng7
   Scenario: Transfer more than the available balance
     When User opens Accounts Overview from left menu
     And User remembers Available Amount for the source account
@@ -30,7 +30,7 @@ Feature: Transfer Funds
     And User clicks Transfer
     Then User should see the over-available transfer was rejected
 
-  @smoke @positive
+  @smoke @positive @TC04 @testng3
   Scenario: Transfer an amount between own accounts
     When User opens Accounts Overview from left menu
     And User remembers the first two account numbers and Balance* amounts

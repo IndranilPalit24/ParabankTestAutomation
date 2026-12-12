@@ -9,7 +9,8 @@ config.properties
 ###Settings file####
 settings.local.json
 
-
+## target file ###
+target
 
 ###mcp output####
 mcp-output/

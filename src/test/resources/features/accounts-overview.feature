@@ -4,7 +4,7 @@ Feature: Accounts Overview
     Given User opens the Para Bank application
     And User is logged in to Para Bank
 
-  @positive @smoke
+  @positive @smoke @TC02 @testng1
   Scenario: View all accounts and balances
     When User opens Accounts Overview from left menu
     Then User should see the Accounts Overview heading

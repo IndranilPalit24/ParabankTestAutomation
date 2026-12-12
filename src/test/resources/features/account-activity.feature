@@ -4,7 +4,7 @@ Feature: Account Activity
     Given User opens the Para Bank application
     And User is logged in to Para Bank
 
-  @sanity @positive
+  @sanity @positive @TC08 @testng1
   Scenario: Open account details from the new account link
     Given User opens Accounts Overview from left menu
     And User remembers an eligible funding account and its balance

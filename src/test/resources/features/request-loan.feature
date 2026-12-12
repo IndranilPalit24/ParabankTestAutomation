@@ -4,7 +4,7 @@ Feature: Request a Loan
     Given User opens the Para Bank application
     And User is logged in to Para Bank
 
-  @smoke @positive
+  @smoke @positive @TC06 @testng5
   Scenario: Loan request is approved
     When User clicks "Request Loan" in Account Services
     And User enters loan amount 100
@@ -19,7 +19,7 @@ Feature: Request a Loan
     And User should see the new loan account number confirmation
     And the new loan account should be listed in Accounts Overview
 
-  @sanity @negative
+  @sanity @negative @TC11 @testng3
   Scenario: Loan request is denied when funds are too low
     When User clicks "Request Loan" in Account Services
     And User enters loan amount 100000
@@ -31,7 +31,7 @@ Feature: Request a Loan
     And User should see the loan status "Denied"
     And User should see the denial message "We cannot grant a loan in that amount with your available funds."
 
-  @regression @negative @knownDefect
+  @regression @negative @knownDefect @TC29 @testng7
   Scenario: Loan request with empty fields
     When User clicks "Request Loan" in Account Services
     And User clears the Loan Amount and Down Payment fields

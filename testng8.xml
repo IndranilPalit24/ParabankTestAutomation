@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="ParaBank Batch 8">
+    <test name="Batch 8 - TC30">
+        <classes>
+            <class name="Runners.Batch8Runner.Batch8Runner"/>
+        </classes>
+    </test>
+</suite>

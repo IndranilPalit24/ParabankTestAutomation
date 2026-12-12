@@ -4,7 +4,7 @@ Feature: Open New Account
     Given User opens the Para Bank application
     And User is logged in to Para Bank
 
-  @smoke @positive
+  @smoke @positive @TC03 @testng2
   Scenario: Open a new SAVINGS account
     Given User opens Accounts Overview from left menu
     And User remembers an eligible funding account and its balance
