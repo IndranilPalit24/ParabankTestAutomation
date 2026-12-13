@@ -14,6 +14,8 @@ public class LoginPage {
     private final Locator customerLoginHeading = page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Customer Login"));
     //Error text has no role or label, using CSS scoped to the right panel
     private final Locator errorMessage = page.locator("#rightPanel .error");
+    private final Locator internalErrorMessage = page.getByText("An internal error has occurred and has been logged.");
+    private final Locator errorHeading = page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Error!"));
 
     public void enterUsername(String username){
         usernameField.fill(username);
@@ -56,6 +58,10 @@ public class LoginPage {
     public String getErrorMessage(){
         errorMessage.waitFor();
         return errorMessage.textContent().trim();
+    }
+
+    public boolean isErrorMessageVisible(){
+        return errorMessage.isVisible()||internalErrorMessage.isVisible()||errorHeading.isVisible();
     }
 
     public String getPageTitle(){

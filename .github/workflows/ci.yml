@@ -4,7 +4,7 @@ on:
     pull_request:
         branches: [main]
     push:
-        branches: ['main', 'feature/ci-github-actions']
+        branches: [main]
     schedule:
         - cron: '7 2 * * 1-5'     # Batch 1  02:07 IST Mon-Fri
           timezone: 'Asia/Kolkata'

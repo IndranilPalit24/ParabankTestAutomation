@@ -41,4 +41,14 @@
             <class name="Runners.FindTransactionsPageRunner.FindTransactionsPageRunner"/>
         </classes>
     </test>
+    <test name="Navigation">
+        <classes>
+            <class name="Runners.NavigationPageRunner.NavigationPageRunner"/>
+        </classes>
+    </test>
+    <test name="Update Contact Info">
+        <classes>
+            <class name="Runners.UpdateContactInfoPageRunner.UpdateContactInfoPageRunner"/>
+        </classes>
+    </test>
 </suite>

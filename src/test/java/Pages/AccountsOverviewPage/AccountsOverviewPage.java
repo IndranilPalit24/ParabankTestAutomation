@@ -21,6 +21,8 @@ public class AccountsOverviewPage {
     private final Locator findTransactionsLink = page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Find Transactions"));
     //Shared menu link, using its observed accessible role and name
     private final Locator billPayLink = page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Bill Pay"));
+    //Shared menu link, using its observed accessible role and name
+    private final Locator updateContactInfoLink = page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Update Contact Info"));
     private final Locator logOutLink = page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Log Out"));
     private final Locator accountServicesHeading = page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Account Services"));
     private final Locator welcomeText = page.getByText("Welcome");
@@ -149,6 +151,55 @@ public class AccountsOverviewPage {
         //Submit button: wait until visible before clicking
         billPayLink.waitFor();
         billPayLink.click();
+    }
+
+    public void clickUpdateContactInfoLink(){
+        //Submit button: wait until visible before clicking
+        updateContactInfoLink.waitFor();
+        updateContactInfoLink.click();
+    }
+
+    public void clickAccountServicesLink(String link){
+        switch(link){
+            case "Open New Account" -> {
+                clickOpenNewAccountLink();
+                waitForOpenNewAccountPage();
+            }
+            case "Accounts Overview" -> {
+                clickAccountsOverviewLink();
+                waitForAccountsOverviewPage();
+            }
+            case "Transfer Funds" -> {
+                clickTransferFundsLink();
+                waitForTransferFundsPage();
+            }
+            case "Bill Pay" -> {
+                clickBillPayLink();
+                waitForBillPayPage();
+            }
+            case "Find Transactions" -> {
+                clickFindTransactionsLink();
+                waitForFindTransactionsPage();
+            }
+            case "Update Contact Info" -> {
+                clickUpdateContactInfoLink();
+                waitForUpdateContactInfoPage();
+            }
+            case "Request Loan" -> clickRequestLoanLink();
+            default -> throw new IllegalArgumentException("Unsupported Account Services link: "+link);
+        }
+    }
+
+    public void waitForOpenNewAccountPage(){
+        page.waitForURL("**/openaccount.htm");
+    }
+
+    public void waitForBillPayPage(){
+        page.waitForURL("**/billpay.htm");
+    }
+
+    public void waitForUpdateContactInfoPage(){
+        page.waitForURL("**/updateprofile.htm");
     }
 
     public void clickLogOut(){
