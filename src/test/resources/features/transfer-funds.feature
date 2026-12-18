@@ -45,3 +45,27 @@ Feature: Transfer Funds
     And User should see the exact transfer confirmation for the remembered accounts
     And User should see the first account Balance* decreased by 10.00
     And User should see the second account Balance* increased by 10.00
+
+  @negative @regression @knownDefect @TC22 @testng11
+  Scenario: Transfer with an empty amount
+    When User opens Accounts Overview from left menu
+    And User remembers the first two account numbers and Balance* amounts
+    And User opens Transfer Funds from left menu
+    And User leaves the transfer amount empty
+    And User selects the remembered first account as From Account
+    And User selects the remembered second account as To Account
+    And User clicks Transfer
+    Then the transfer should not be completed
+    And User should not see the internal error message
+
+  @negative @regression @knownDefect @TC23 @testng11
+  Scenario: Transfer with a non-numeric amount
+    When User opens Accounts Overview from left menu
+    And User remembers the first two account numbers and Balance* amounts
+    And User opens Transfer Funds from left menu
+    And User enters the non-numeric transfer amount "abc"
+    And User selects the remembered first account as From Account
+    And User selects the remembered second account as To Account
+    And User clicks Transfer
+    Then the transfer should not be completed
+    And User should not see the internal error message

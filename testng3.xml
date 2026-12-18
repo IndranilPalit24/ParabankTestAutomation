@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="ParaBank Batch 3">
-    <test name="Batch 3 - TC04, TC11, TC18, TC25">
+    <test name="Batch 3 - TC04, TC11">
         <classes>
             <class name="Runners.Batch3Runner.Batch3Runner"/>
         </classes>

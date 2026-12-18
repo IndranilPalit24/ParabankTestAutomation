@@ -101,6 +101,10 @@ public class AccountsOverviewPage {
         return tableRows;
     }
 
+    public boolean isAccountTableVisible(){
+        return accountTable.isVisible();
+    }
+
     public String getBalanceNote(){
         balanceNote.waitFor();
         return balanceNote.textContent().trim();

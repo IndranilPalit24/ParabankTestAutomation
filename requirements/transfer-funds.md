@@ -53,3 +53,9 @@ Expect: message "$10.00 has been transferred from account #<from> to account #<t
 7. Open Accounts Overview
 Expect: from account balance decreased by exactly 10.00
 Expect: to account balance increased by exactly 10.00
+
+@regression @negative @knownDefect @TC22 @testng11 — Transfer with an empty amount
+@regression @negative @knownDefect @TC23 @testng11 — Transfer with amount "abc"
+Expect: no transfer, and a validation message instead of the internal error.
+KNOWN DEFECT (observed 2026-12-18): server answers 400 to POST services_proxy/bank/transfer and the page shows
+"Error!" / "An internal error has occurred and has been logged."

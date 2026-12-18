@@ -96,8 +96,8 @@ ParaBankTestAutomation/
 │   ├── Runners/Batch<N>Runner/                   # one runner per TestNG batch
 │   └── APIManager/                               # REST Assured base specification
 ├── src/test/resources/features/                  # Gherkin feature files
-├── testng.xml                                    # all feature runners
-├── testng1.xml … testng8.xml, testng-all.xml     # batch suites
+├── testng.xml                                    # default suite: runs testng1..11.xml
+├── testng1.xml … testng11.xml, testng-all.xml     # batch suites
 ├── config/checkstyle.xml                         # coding-style rules
 ├── .github/workflows/ci.yml                      # CI pipeline
 ├── requirements/  docs/app-map/  reports/review/ # AI pipeline inputs and outputs

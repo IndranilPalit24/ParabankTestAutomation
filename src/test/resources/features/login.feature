@@ -23,3 +23,10 @@ Feature: Login Feature of the Para Bank Application
     Then the Customer Login panel should be shown
     And the Account Services menu should not be shown
     And Welcome text should not be shown
+
+  @negative @login @regression @TC15 @testng10
+  Scenario: Login with empty username and password
+    When User leaves username and password empty
+    And User Clicks on Login Button
+    Then User should see the "Error!" heading
+    And User should see the empty login error message

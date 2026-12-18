@@ -10,5 +10,8 @@
         <suite-file path="testng6.xml"/>
         <suite-file path="testng7.xml"/>
         <suite-file path="testng8.xml"/>
+        <suite-file path="testng9.xml"/>
+        <suite-file path="testng10.xml"/>
+        <suite-file path="testng11.xml"/>
     </suite-files>
 </suite>

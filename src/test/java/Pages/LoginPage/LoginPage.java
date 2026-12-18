@@ -3,6 +3,7 @@ package Pages.LoginPage;
 import DriverManager.PlaywrightManager;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.TimeoutError;
 import com.microsoft.playwright.options.AriaRole;
 
 public class LoginPage {
@@ -16,6 +17,8 @@ public class LoginPage {
     private final Locator errorMessage = page.locator("#rightPanel .error");
     private final Locator internalErrorMessage = page.getByText("An internal error has occurred and has been logged.");
     private final Locator errorHeading = page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Error!"));
+    private final Locator registerLink = page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Register"));
+    private final Locator forgotLoginInfoLink = page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Forgot login info?"));
 
     public void enterUsername(String username){
         usernameField.fill(username);
@@ -62,6 +65,33 @@ public class LoginPage {
 
     public boolean isErrorMessageVisible(){
         return errorMessage.isVisible()||internalErrorMessage.isVisible()||errorHeading.isVisible();
+    }
+
+    public String getErrorHeading(){
+        errorHeading.waitFor();
+        return errorHeading.textContent().trim();
+    }
+
+    public boolean isInternalErrorMessageShown(){
+        //Negative check: give the error up to 5s to render after the server response; not rendered means not shown
+        try{
+            internalErrorMessage.waitFor(new Locator.WaitForOptions().setTimeout(5000));
+            return true;
+        }catch(TimeoutError e){
+            return false;
+        }
+    }
+
+    public void clickRegisterLink(){
+        //Submit button: wait until visible before clicking
+        registerLink.waitFor();
+        registerLink.click();
+    }
+
+    public void clickForgotLoginInfoLink(){
+        //Submit button: wait until visible before clicking
+        forgotLoginInfoLink.waitFor();
+        forgotLoginInfoLink.click();
     }
 
     public String getPageTitle(){

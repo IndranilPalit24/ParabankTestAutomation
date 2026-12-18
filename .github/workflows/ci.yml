@@ -22,6 +22,12 @@ on:
           timezone: 'Asia/Kolkata'
         # - cron: '37 5 * * 1-5'  # Batch 8  05:37 - uncomment once TC30 is automated
         #   timezone: 'Asia/Kolkata'
+        - cron: '7 6 * * 1-5'     # Batch 9  06:07
+          timezone: 'Asia/Kolkata'
+        - cron: '37 6 * * 1-5'    # Batch 10 06:37
+          timezone: 'Asia/Kolkata'
+        - cron: '7 7 * * 1-5'     # Batch 11 07:07
+          timezone: 'Asia/Kolkata'
     workflow_dispatch:
         inputs:
             browser:
@@ -32,7 +38,7 @@ on:
             batch:
                 description: Which TestNG batch to run
                 type: choice
-                options: [all, '1', '2', '3', '4', '5', '6', '7', '8']
+                options: [all, '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11']
                 default: all
             include_known_defects:
                 description: Also run @knownDefect scenarios
@@ -85,6 +91,9 @@ jobs:
                           '37 4 * * 1-5') WANTED=6 ;;
                           '7 5 * * 1-5')  WANTED=7 ;;
                           '37 5 * * 1-5') WANTED=8 ;;
+                          '7 6 * * 1-5')  WANTED=9 ;;
+                          '37 6 * * 1-5') WANTED=10 ;;
+                          '7 7 * * 1-5')  WANTED=11 ;;
                           *) echo "::error::Unknown schedule '$SCHEDULE'"; exit 1 ;;
                       esac
                       echo "Scheduled run for batch $WANTED"

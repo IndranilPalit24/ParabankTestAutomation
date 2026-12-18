@@ -11,6 +11,8 @@ public class LoginPageStepDefn {
     private final LoginPage loginPage = new LoginPage();
     private final AccountsOverviewPage accountsOverviewPage = new AccountsOverviewPage();
     private static final String INVALID_LOGIN_ERROR = "The username and password could not be verified.";
+    private static final String EMPTY_LOGIN_ERROR = "Please enter a username and password.";
+    private static final String ERROR_HEADING = "Error!";
     private static final String CUSTOMER_LOGIN_PANEL_EXPECTATION = "Expected Customer Login panel to be shown after logout";
     private static final String ACCOUNT_SERVICES_MENU_EXPECTATION = "Expected Account Services menu to be hidden after logout";
     private static final String WELCOME_TEXT_EXPECTATION = "Expected Welcome text to be hidden after logout";
@@ -80,5 +82,25 @@ public class LoginPageStepDefn {
     public void userShouldSeeAnErrorMessageIndicatingInvalidLoginCredentials(){
         Assert.assertEquals(loginPage.getErrorMessage(), INVALID_LOGIN_ERROR,
             "Error message for invalid login did not match");
+    }
+
+    //==================== NEGATIVE SCENARIO: empty login ====================
+
+    @When("User leaves username and password empty")
+    public void userLeavesUsernameAndPasswordEmpty(){
+        loginPage.enterUsername("");
+        loginPage.enterPassword("");
+    }
+
+    @Then("User should see the \"Error!\" heading")
+    public void userShouldSeeTheErrorHeading(){
+        Assert.assertEquals(loginPage.getErrorHeading(), ERROR_HEADING,
+            "Error heading for empty login did not match");
+    }
+
+    @Then("User should see the empty login error message")
+    public void userShouldSeeTheEmptyLoginErrorMessage(){
+        Assert.assertEquals(loginPage.getErrorMessage(), EMPTY_LOGIN_ERROR,
+            "Error message for empty login did not match");
     }
 }

@@ -2,6 +2,7 @@ package StepDefn.TransferFundsPageStepDefn;
 
 import Pages.AccountsOverviewPage.AccountsOverviewPage;
 import Pages.FindTransactionsPage.FindTransactionsPage;
+import Pages.LoginPage.LoginPage;
 import Pages.TransferFundsPage.TransferFundsPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -13,10 +14,12 @@ import java.util.List;
 public class TransferFundsPageStepDefn {
     private static final String TRANSFER_COMPLETE_HEADING = "Transfer Complete!";
     private static final BigDecimal BETWEEN_ACCOUNTS_TRANSFER_AMOUNT = new BigDecimal("10.00");
+    private static final String INTERNAL_ERROR_EXPECTATION = "Expected a validation message for the amount, but ParaBank showed: An internal error has occurred and has been logged.";
 
     private final AccountsOverviewPage accountsOverviewPage = new AccountsOverviewPage();
     private final FindTransactionsPage findTransactionsPage = new FindTransactionsPage();
     private final TransferFundsPage transferFundsPage = new TransferFundsPage();
+    private final LoginPage loginPage = new LoginPage();
     private BigDecimal rememberedAvailableAmount;
     private int sourceAccountNumber;
     private int destinationAccountNumber;
@@ -98,6 +101,25 @@ public class TransferFundsPageStepDefn {
         transferFundsPage.clickTransfer();
     }
 
+    @When("User remembers the first two account numbers and Balance* amounts")
+    public void userRemembersTheFirstTwoAccountNumbersAndBalanceAmounts(){
+        List<List<String>> accountRows = accountsOverviewPage.getAccountTableRows();
+        firstAccountNumber = Integer.parseInt(accountRows.get(0).get(0));
+        firstAccountBalance = parseAmount(accountRows.get(0).get(1));
+        secondAccountNumber = Integer.parseInt(accountRows.get(1).get(0));
+        secondAccountBalance = parseAmount(accountRows.get(1).get(1));
+    }
+
+    @When("User selects the remembered first account as From Account")
+    public void userSelectsTheRememberedFirstAccountAsFromAccount(){
+        transferFundsPage.selectFromAccount(firstAccountNumber);
+    }
+
+    @When("User selects the remembered second account as To Account")
+    public void userSelectsTheRememberedSecondAccountAsToAccount(){
+        transferFundsPage.selectToAccount(secondAccountNumber);
+    }
+
     private BigDecimal parseAmount(String amount){
         return new BigDecimal(amount.replace("$", "").replace(",", "").trim());
     }
@@ -109,30 +131,28 @@ public class TransferFundsPageStepDefn {
         transferFundsPage.enterAmount(BigDecimal.valueOf(amount));
     }
 
-    //==================== POSITIVE SCENARIO: transfer between own accounts ====================
-
-    @When("User remembers the first two account numbers and Balance* amounts")
-    public void userRemembersTheFirstTwoAccountNumbersAndBalanceAmounts(){
-        List<List<String>> accountRows = accountsOverviewPage.getAccountTableRows();
-        firstAccountNumber = Integer.parseInt(accountRows.get(0).get(0));
-        firstAccountBalance = parseAmount(accountRows.get(0).get(1));
-        secondAccountNumber = Integer.parseInt(accountRows.get(1).get(0));
-        secondAccountBalance = parseAmount(accountRows.get(1).get(1));
+    @Then("User should see transfer confirmation for amount {int} from the source account to the destination account")
+    public void userShouldSeeTransferConfirmationForAmountFromTheSourceAccountToTheDestinationAccount(int amount){
+        transferFundsPage.waitForTransferComplete();
+        String expectedMessage = "$"+BigDecimal.valueOf(amount).setScale(2).toPlainString()
+            +" has been transferred from account #"+sourceAccountNumber+" to account #"+destinationAccountNumber+".";
+        Assert.assertEquals(transferFundsPage.getTransferConfirmationMessage(), expectedMessage,
+            "Transfer confirmation did not match");
     }
+
+    @Then("User should see Available Amount for the source account decreased by {int}")
+    public void userShouldSeeAvailableAmountForTheSourceAccountDecreasedBy(int amount){
+        BigDecimal expectedAvailableAmount = rememberedAvailableAmount.subtract(BigDecimal.valueOf(amount));
+        BigDecimal actualAvailableAmount = parseAmount(accountsOverviewPage.getAccountAvailableAmount(sourceAccountNumber));
+        Assert.assertEquals(actualAvailableAmount.compareTo(expectedAvailableAmount), 0,
+            "Available Amount did not decrease by the transferred amount");
+    }
+
+    //==================== POSITIVE SCENARIO: transfer between own accounts ====================
 
     @When("User selects the remembered first account in Find Transactions")
     public void userSelectsTheRememberedFirstAccountInFindTransactions(){
         findTransactionsPage.selectAccount(String.valueOf(firstAccountNumber));
-    }
-
-    @When("User selects the remembered first account as From Account")
-    public void userSelectsTheRememberedFirstAccountAsFromAccount(){
-        transferFundsPage.selectFromAccount(firstAccountNumber);
-    }
-
-    @When("User selects the remembered second account as To Account")
-    public void userSelectsTheRememberedSecondAccountAsToAccount(){
-        transferFundsPage.selectToAccount(secondAccountNumber);
     }
 
     @When("User captures the transfer completion heading and confirmation")
@@ -182,29 +202,12 @@ public class TransferFundsPageStepDefn {
         throw new IllegalStateException("Account "+accountNumber+" was not found in Accounts Overview");
     }
 
-    @Then("User should see transfer confirmation for amount {int} from the source account to the destination account")
-    public void userShouldSeeTransferConfirmationForAmountFromTheSourceAccountToTheDestinationAccount(int amount){
-        transferFundsPage.waitForTransferComplete();
-        String expectedMessage = "$"+BigDecimal.valueOf(amount).setScale(2).toPlainString()
-            +" has been transferred from account #"+sourceAccountNumber+" to account #"+destinationAccountNumber+".";
-        Assert.assertEquals(transferFundsPage.getTransferConfirmationMessage(), expectedMessage,
-            "Transfer confirmation did not match");
-    }
+    //==================== NEGATIVE SCENARIO: transfer above available balance ====================
 
     @When("User enters an amount equal to the remembered Available Amount plus {int}")
     public void userEntersAnAmountEqualToTheRememberedAvailableAmountPlus(int amount){
         transferFundsPage.enterAmount(rememberedAvailableAmount.add(BigDecimal.valueOf(amount)));
     }
-
-    @Then("User should see Available Amount for the source account decreased by {int}")
-    public void userShouldSeeAvailableAmountForTheSourceAccountDecreasedBy(int amount){
-        BigDecimal expectedAvailableAmount = rememberedAvailableAmount.subtract(BigDecimal.valueOf(amount));
-        BigDecimal actualAvailableAmount = parseAmount(accountsOverviewPage.getAccountAvailableAmount(sourceAccountNumber));
-        Assert.assertEquals(actualAvailableAmount.compareTo(expectedAvailableAmount), 0,
-            "Available Amount did not decrease by the transferred amount");
-    }
-
-    //==================== NEGATIVE SCENARIO: transfer above available balance ====================
 
     @Then("User should see the over-available transfer was rejected")
     public void userShouldSeeTheOverAvailableTransferWasRejected(){
@@ -214,5 +217,28 @@ public class TransferFundsPageStepDefn {
             : "No transfer completion was shown.";
         Assert.assertFalse(transferCompleted,
             "Expected the over-available transfer to be rejected, but ParaBank displayed: "+outcome);
+    }
+
+    //==================== NEGATIVE SCENARIO: transfer with an empty or non-numeric amount ====================
+
+    @When("User leaves the transfer amount empty")
+    public void userLeavesTheTransferAmountEmpty(){
+        transferFundsPage.enterAmountText("");
+    }
+
+    @When("User enters the non-numeric transfer amount {string}")
+    public void userEntersTheNonNumericTransferAmount(String amount){
+        transferFundsPage.enterAmountText(amount);
+    }
+
+    @Then("the transfer should not be completed")
+    public void theTransferShouldNotBeCompleted(){
+        Assert.assertFalse(transferFundsPage.isTransferCompleteVisible(),
+            "Expected no transfer for an invalid amount, but Transfer Complete! was shown");
+    }
+
+    @Then("User should not see the internal error message")
+    public void userShouldNotSeeTheInternalErrorMessage(){
+        Assert.assertFalse(loginPage.isInternalErrorMessageShown(), INTERNAL_ERROR_EXPECTATION);
     }
 }

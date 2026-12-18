@@ -6,6 +6,8 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 public class BillPayPage {
     private final Page page = PlaywrightManager.getPage();
@@ -24,6 +26,9 @@ public class BillPayPage {
     private final Locator billPaymentCompleteHeading = page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Bill Payment Complete"));
     private final Locator billPaymentConfirmation = page.locator("#rightPanel p").filter(new Locator.FilterOptions().setHasText("Bill Payment to"));
     private final Locator additionalSuccessMessage = page.getByText("See Account Activity for more details.");
+    //Validation messages have no role or label, using the ids ParaBank gives them (only shown ones)
+    private final Locator visibleValidationMessages = page.locator("[id^='validationModel-']:visible");
+    private final Locator accountMismatchMessage = page.locator("[id='validationModel-verifyAccount-mismatch']");
 
     public void waitForBillPayPage(){
         page.waitForURL("**/billpay.htm");
@@ -73,7 +78,6 @@ public class BillPayPage {
         //Submit button: wait until visible before clicking
         sendPaymentButton.waitFor();
         sendPaymentButton.click();
-        waitForBillPaymentComplete();
     }
 
     public void waitForBillPaymentComplete(){
@@ -88,6 +92,24 @@ public class BillPayPage {
     public String getBillPaymentConfirmation(){
         billPaymentConfirmation.waitFor();
         return billPaymentConfirmation.textContent().trim();
+    }
+
+    public List<String> getVisibleValidationMessages(){
+        visibleValidationMessages.first().waitFor();
+        List<String> validationMessages = new ArrayList<>();
+        for(String messageText : visibleValidationMessages.allTextContents()){
+            validationMessages.add(messageText.trim());
+        }
+        return validationMessages;
+    }
+
+    public String getAccountMismatchMessage(){
+        accountMismatchMessage.waitFor();
+        return accountMismatchMessage.textContent().trim();
+    }
+
+    public boolean isBillPaymentCompleteVisible(){
+        return billPaymentCompleteHeading.isVisible();
     }
 
     public String getAdditionalSuccessMessage(){

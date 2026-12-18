@@ -22,7 +22,10 @@ The step definition decides which page methods are needed; the page class then i
 - Shared steps: src/test/java/StepDefn/CommonSteps/CommonSteps.java
 - Navigation:   src/main/java/Utils/Utils.java
 - Runner glue (exact): glue = {"Hooks", "StepDefn.<Name>PageStepDefn", "StepDefn.CommonSteps"}
-- Add every new runner to testng.xml as a new <test> block.
+- Do NOT add feature runners to any TestNG XML. Scenarios run through the batch files only:
+  testng<N>.xml → Batch<N>Runner (tags = "@testng<N>"), max 4 scenarios each.
+  When a new batch is needed, create Batch<N>Runner + testng<N>.xml and add testng<N>.xml to the
+  <suite-files> list in BOTH testng.xml and testng-all.xml.
 
 ## Reference implementation (copy this structure exactly)
 - Feature:      src/test/resources/features/login.feature
