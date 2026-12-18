@@ -7,12 +7,15 @@ import com.microsoft.playwright.options.AriaRole;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class AccountActivityPage {
     private final Page page = PlaywrightManager.getPage();
     private final Locator accountDetailsHeading = page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Account Details"));
     //No accessible name on the account number value, using its stable id
     private final Locator accountNumber = page.locator("#accountId");
+    //Details are filled by a background request after the page loads; a digit in the account number means it finished
+    private final Locator loadedAccountNumber = accountNumber.filter(new Locator.FilterOptions().setHasText(Pattern.compile("\\d")));
     //No accessible name on the account type value, using its stable id
     private final Locator accountType = page.locator("#accountType");
     //No accessible name on the balance value, using its stable id
@@ -31,23 +34,27 @@ public class AccountActivityPage {
         return accountDetailsHeading.textContent().trim();
     }
 
+    public void waitForAccountDetailsLoaded(){
+        loadedAccountNumber.waitFor();
+    }
+
     public String getAccountNumber(){
-        accountNumber.waitFor();
+        waitForAccountDetailsLoaded();
         return accountNumber.textContent().trim();
     }
 
     public String getAccountType(){
-        accountType.waitFor();
+        waitForAccountDetailsLoaded();
         return accountType.textContent().trim();
     }
 
     public String getBalance(){
-        balance.waitFor();
+        waitForAccountDetailsLoaded();
         return balance.textContent().trim();
     }
 
     public String getAvailableBalance(){
-        availableBalance.waitFor();
+        waitForAccountDetailsLoaded();
         return availableBalance.textContent().trim();
     }
 

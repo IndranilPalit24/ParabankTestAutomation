@@ -21,6 +21,7 @@ public class UpdateContactInfoPage {
     private final Locator updateProfileButton = page.getByRole(AriaRole.BUTTON,
         new Page.GetByRoleOptions().setName("Update Profile"));
     private final Locator rightPanel = page.locator("#rightPanel");
+    private final Locator profileUpdatedHeading = page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Profile Updated"));
 
     public void waitForUpdateContactInfoPage(){
         page.waitForURL("**/updateprofile.htm");
@@ -54,7 +55,7 @@ public class UpdateContactInfoPage {
     }
 
     public void waitForProfileUpdateConfirmation(){
-        page.getByText("updated").waitFor();
+        profileUpdatedHeading.waitFor();
     }
 
     public String getProfileUpdateConfirmation(){

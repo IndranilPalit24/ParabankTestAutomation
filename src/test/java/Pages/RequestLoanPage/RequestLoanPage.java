@@ -16,8 +16,8 @@ public class RequestLoanPage {
     private final Locator loanRequestProcessedHeading = page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Loan Request Processed"));
     private final Locator emptyLoanErrorHeading = page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Error!"));
     private final Locator loanOutcomeHeading = loanRequestProcessedHeading.or(emptyLoanErrorHeading);
-    //Provider and status are in the result table, scoped to the right panel
-    private final Locator loanResultTable = page.locator("#rightPanel table");
+    //Result table is the only element with role table (the loan form table is layout only)
+    private final Locator loanResultTable = page.getByRole(AriaRole.TABLE);
     //Approval message is static text on the result page
     private final Locator approvalMessage = page.getByText("Congratulations, your loan has been approved.");
     //Result messages have no role or label, so locate their exact visible text

@@ -64,7 +64,10 @@ public class LoginPage {
     }
 
     public boolean isErrorMessageVisible(){
-        return errorMessage.isVisible()||internalErrorMessage.isVisible()||errorHeading.isVisible();
+        //Some pages (e.g. Request Loan) keep hidden error paragraphs, so count only the visible ones
+        Locator.FilterOptions visibleOnly = new Locator.FilterOptions().setVisible(true);
+        return errorMessage.filter(visibleOnly).count()>0
+            ||internalErrorMessage.filter(visibleOnly).count()>0||errorHeading.isVisible();
     }
 
     public String getErrorHeading(){
@@ -75,7 +78,9 @@ public class LoginPage {
     public boolean isInternalErrorMessageShown(){
         //Negative check: give the error up to 5s to render after the server response; not rendered means not shown
         try{
-            internalErrorMessage.waitFor(new Locator.WaitForOptions().setTimeout(5000));
+            //Visible only: some pages keep a hidden copy of the same error text
+            internalErrorMessage.filter(new Locator.FilterOptions().setVisible(true))
+                .waitFor(new Locator.WaitForOptions().setTimeout(5000));
             return true;
         }catch(TimeoutError e){
             return false;
